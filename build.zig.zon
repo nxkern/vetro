@@ -1,6 +1,6 @@
 .{
     .name = .vetro,
-    .version = "0.0.0",
+    .version = "0.0.1",
     .fingerprint = 0x2fb44272069adf2c, // Changing this has security and trust implications.
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
