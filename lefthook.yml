@@ -1,0 +1,30 @@
+# EXAMPLE USAGE:
+#
+#   Refer for explanation to following link:
+#   https://lefthook.dev/configuration/
+#
+# pre-push:
+#   jobs:
+#     - name: packages audit
+#       tags:
+#         - frontend
+#         - security
+#       run: yarn audit
+#
+#     - name: gems audit
+#       tags:
+#         - backend
+#         - security
+#       run: bundle audit
+#
+pre-commit:
+  parallel: false
+  piped: true
+  jobs:
+    - run: |
+        echo "Running test..."
+        zig build test
+    - run: |
+        echo "test passed, running fmt..."
+        zig fmt src build.zig build.zig.zon
+      stage_fixed: true

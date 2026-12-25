@@ -1,4 +1,13 @@
+# Zig
 .zig-cache/
 zig-out/
 zig-pkg/
 *.o
+
+# NixOS
+.direnv/
+.envrc
+!.envrc.template
+.env
+
+
