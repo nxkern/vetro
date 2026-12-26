@@ -8,5 +8,5 @@ build desktop apps with a web frontend and a backend in any language, using the 
 - [x] linux adapter: gtk3 and webkitgtk headers and linking
 - [x] native window, webview and event loop
 - [x] load html and files
-- [ ] js/zig bridge
+- [x] js/zig bridge
 - [ ] macos and windows adapters
