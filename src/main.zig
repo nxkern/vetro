@@ -17,7 +17,7 @@ pub fn main(init: std.process.Init) !void {
     const allocator = if (builtin.mode == .debug) dbg_alloc.?.allocator() else std.heap.page_allocator;
     const runtime = vetro.api.runtime;
     const app = try runtime.init(allocator, "vetro");
-    try app.load("<html><body><h1>hola ungo</h1></body></html>");
+    try app.loadUri("/home/nxus/Documents/code/vetro/src/vetro/example/scratch/index.html");
     try app.run();
     app.deinit();
 }

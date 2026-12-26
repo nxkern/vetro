@@ -61,6 +61,17 @@ pub const Linux = opaque {
         c.webkit_web_view_load_html(@ptrCast(@alignCast(webview)), content.ptr, null);
     }
 
+    pub fn loadUri(self: *Self, uri: []const u8) !void {
+        const impl: *Impl = @ptrCast(@alignCast(self));
+        const fullUri = try std.fmt.allocPrint(impl.allocator, "file://{s}", .{uri});
+        defer impl.allocator.free(fullUri);
+        const webview = impl.webview orelse return returnErrors.WebviewIsNull;
+        const content = try impl.allocator.allocSentinel(u8, fullUri.len, 0);
+        defer impl.allocator.free(content);
+        @memcpy(content[0..fullUri.len], fullUri);
+        c.webkit_web_view_load_uri(@ptrCast(@alignCast(webview)), content.ptr);
+    }
+
     pub fn run(self: *Self) !void {
         const impl: *Impl = @ptrCast(@alignCast(self));
         const windows = impl.window orelse return returnErrors.WindowsIsNull;
@@ -76,6 +87,7 @@ pub const Linux = opaque {
         allocator.destroy(impl);
     }
 };
+
 fn onDestroy(_: [*c]c.GtkWidget, data: c.gpointer) callconv(.c) void {
     const win_ptr: *?[*c]c.GtkWidget = @ptrCast(@alignCast(data));
     win_ptr.* = null;
